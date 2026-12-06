@@ -275,9 +275,10 @@ def test_search_rejects_invalid_configs_without_crashing():
 
     def flaky_lower(graph, sched, tgt):
         prog = good(graph, sched, tgt)
-        # Sabotage configs with a small N_tile: inject a partial wait on a shared counter (a
+        # Sabotage configs with the largest N_tile: inject a partial wait on a shared counter (a
         # which-producer RACE the validator must reject) so we KNOW some trials are invalid.
-        if int(sched.tiling.get("gemv", {}).get("N_tile", 256)) <= 64:
+        # The default config (N_tile=64) must stay valid, else there is no baseline score.
+        if int(sched.tiling.get("gemv", {}).get("N_tile", 64)) >= 512:
             for t in prog.tasks:
                 for w in t.waits:
                     if w.threshold > 1:
