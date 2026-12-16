@@ -9,7 +9,7 @@
 > whole forward pass fused into a single persistent launch, then self-tunes it, and it gets better
 > every time it runs.
 
-**Repo:** https://github.com/RightNow-AI/AutoMegaKernel &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; the open research harness ([Enterprise / Forge](#enterprise))
+**Repo:** https://github.com/RightNow-AI/AutoMegaKernel &nbsp;·&nbsp; **License:** MIT &nbsp;·&nbsp; the open research harness ([RightNow AI](#rightnow-ai))
 
 ```bash
 amk compile <model> --gpu <arch> --regime single-stream
@@ -239,8 +239,6 @@ kernel-quality perf toward the roofline (see [the gap](#the-equal-precision-gap-
 
 MIT © 2026 RightNow AI
 
-## Enterprise
+## RightNow AI
 
-AutoMegaKernel is our open research harness. For production and enterprise needs we are building
-**Forge**, an internal advanced kernel generator for enterprises. For enterprise requests, contact
-**[jaber@runinfra.ai](mailto:jaber@runinfra.ai)**.
+AutoMegaKernel is our open research harness. For your own Hugging Face model, RightNow AI tunes it down to the GPU kernel for your GPU type, measures it beside the stock engine, and you buy the kit to serve it on your own GPUs: https://www.rightnowai.co/docs/optimizations
